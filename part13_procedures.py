@@ -107,7 +107,8 @@ class Compiler:
         self.src = src
         self.pos = 0
 
-        self.token = None
+        # Current token, initialized by advance_scanner below.
+        self.token: Token
         self.output = output
         self.indent = 0
         self.loopcount = 0
@@ -526,7 +527,8 @@ class Compiler:
         ref_entries = []
         nparam = 0
         while True:
-            if nparam < len(proc_params) and proc_params[nparam].entry.ref:
+            param = proc_params[nparam].entry if nparam < len(proc_params) else None
+            if isinstance(param, LocalVar) and param.ref:
                 param_name = self.match(TokenKind.NAME)
                 entry = self.lookup_symbol(param_name)
 

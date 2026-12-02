@@ -1,7 +1,7 @@
 .PHONY: check test
 
 check:
-	uvx ty check --ignore possibly-missing-attribute
+	uvx ty@1.0.0 check
 	uvx ruff check
 	uvx ruff format
 

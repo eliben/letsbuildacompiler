@@ -74,8 +74,8 @@ class Compiler:
         self.src = src
         self.pos = 0
 
-        # Current token.
-        self.token = None
+        # Current token, initialized by advance_scanner below.
+        self.token: Token
         self.output = output
         self.loopcount = 0
 
