@@ -1,6 +1,7 @@
 import io
 from typing import TextIO
-from wasmtime import Store, Module, Instance, Func, FuncType, ValType
+
+from wasmtime import Func, FuncType, Instance, Module, Store, ValType
 
 
 def make_writer_func(output: TextIO):

@@ -1,7 +1,7 @@
-from enum import Enum, auto
-from dataclasses import dataclass
-from typing import TextIO
 import sys
+from dataclasses import dataclass
+from enum import Enum, auto
+from typing import TextIO
 
 # BNF from the original tutorial
 #
@@ -116,7 +116,7 @@ class Compiler:
         self.abort(f"Unrecognized character: '{c}'")
 
     def abort(self, msg: str):
-        raise Exception(f"Error: {msg}")
+        raise ValueError(f"Error: {msg}")
 
     def expected(self, s: str):
         self.abort(f"{s} expected")

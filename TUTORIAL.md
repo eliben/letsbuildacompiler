@@ -243,6 +243,7 @@ class Token:
     kind: TokenKind
     value: str
 
+
 class TokenKind(Enum):
     ADD = auto()
     SUB = auto()
@@ -306,6 +307,7 @@ are simply the WASM module block:
 def prolog(self, name: str):
     self.emit_ln(f"; Module {name}")
     self.emit_ln("(module")
+
 
 def epilog(self):
     self.emit_ln(")")

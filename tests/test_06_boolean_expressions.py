@@ -1,8 +1,8 @@
 import io
 import unittest
-from tests.wasm_util import run_wasm
-from part06_boolean_expressions import Compiler
 
+from part06_boolean_expressions import Compiler
+from tests.wasm_util import run_wasm
 
 module_template = r"""
 (module

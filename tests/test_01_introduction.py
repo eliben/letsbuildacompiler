@@ -1,5 +1,6 @@
 import io
 import unittest
+
 from part01_introduction import Compiler
 
 
@@ -11,7 +12,7 @@ class TestCompiler(unittest.TestCase):
 
     def test_get_name_invalid(self):
         compiler = Compiler("1")
-        with self.assertRaisesRegex(Exception, "Name expected"):
+        with self.assertRaisesRegex(ValueError, "Name expected"):
             compiler.get_name()
 
     def test_get_num_valid(self):
@@ -21,7 +22,7 @@ class TestCompiler(unittest.TestCase):
 
     def test_get_num_invalid(self):
         compiler = Compiler("A")
-        with self.assertRaisesRegex(Exception, "Integer"):
+        with self.assertRaisesRegex(ValueError, "Integer"):
             compiler.get_num()
 
     def test_match(self):
@@ -31,7 +32,7 @@ class TestCompiler(unittest.TestCase):
 
         # invalid matches
         compiler = Compiler("B")
-        with self.assertRaisesRegex(Exception, "'A' expected"):
+        with self.assertRaisesRegex(ValueError, "'A' expected"):
             compiler.match("A")
 
     def test_emit(self):

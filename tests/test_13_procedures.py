@@ -1,7 +1,8 @@
 import io
 import unittest
-from tests.wasm_util import run_wasm
+
 from part13_procedures import Compiler
+from tests.wasm_util import run_wasm
 
 
 class TestCompileAndExecute(unittest.TestCase):
@@ -197,7 +198,7 @@ class TestCompileAndExecute(unittest.TestCase):
         self.assertEqual(result, 66)
 
     def test_procedure_not_enough_params(self):
-        with self.assertRaisesRegex(Exception, "expects 1 parameters, got 0"):
+        with self.assertRaisesRegex(ValueError, "expects 1 parameters, got 0"):
             self.compile_and_run(
                 r"""
             var X=0
@@ -215,7 +216,7 @@ class TestCompileAndExecute(unittest.TestCase):
             )
 
     def test_procedure_too_many_params(self):
-        with self.assertRaisesRegex(Exception, "expects 1 parameters, got 2"):
+        with self.assertRaisesRegex(ValueError, "expects 1 parameters, got 2"):
             self.compile_and_run(
                 r"""
             var X=0
@@ -328,7 +329,7 @@ class TestCompileAndExecute(unittest.TestCase):
         self.assertEqual(result, 55)
 
     def test_procedure_var_duplicates_param(self):
-        with self.assertRaisesRegex(Exception, "Duplicate"):
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
             self.compile_and_run(
                 r"""
                 var X=0

@@ -1,5 +1,5 @@
-from typing import TextIO
 import sys
+from typing import TextIO
 
 
 # The interpreter doesn't emit code, it executes it directly. Here, output
@@ -29,7 +29,7 @@ class Interpreter:
             self.look = ""  # End of input
 
     def abort(self, msg: str):
-        raise Exception(f"Error: {msg}")
+        raise ValueError(f"Error: {msg}")
 
     def expected(self, s: str):
         self.abort(f"{s} expected")

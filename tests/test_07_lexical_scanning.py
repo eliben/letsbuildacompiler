@@ -1,8 +1,8 @@
 import io
 import unittest
-from tests.wasm_util import run_wasm
-from part07_lexical_scanning import Compiler
 
+from part07_lexical_scanning import Compiler
+from tests.wasm_util import run_wasm
 
 module_template = r"""
 (module

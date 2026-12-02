@@ -1,5 +1,6 @@
 import io
 import unittest
+
 from part09_a_top_view import Compiler
 
 
@@ -34,7 +35,7 @@ class TestCompilerEmittedSource(unittest.TestCase):
 
     def test_program_fail_parse_without_dot(self):
         compiler = Compiler("pxbe", output=io.StringIO())
-        with self.assertRaisesRegex(Exception, "' expected"):
+        with self.assertRaisesRegex(ValueError, "' expected"):
             compiler.prog()
 
 

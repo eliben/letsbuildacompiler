@@ -1,7 +1,7 @@
-from enum import Enum, auto
-from dataclasses import dataclass
-from typing import TextIO
 import sys
+from dataclasses import dataclass
+from enum import Enum, auto
+from typing import TextIO
 
 
 # In our scanner, all keywords map to TokenKind.NAME with value equal to
@@ -129,7 +129,7 @@ class Compiler:
             return False
 
     def abort(self, msg: str):
-        raise Exception(f"Error: {msg}")
+        raise ValueError(f"Error: {msg}")
 
     def expected(self, s: str):
         self.abort(f"{s} expected [has token '{self.token.value}']")

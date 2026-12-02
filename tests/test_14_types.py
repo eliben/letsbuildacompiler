@@ -1,7 +1,8 @@
 import io
 import unittest
-from tests.wasm_util import run_wasm
+
 from part14_types import Compiler
+from tests.wasm_util import run_wasm
 
 
 class TestCompileAndExecute(unittest.TestCase):

@@ -1,8 +1,9 @@
 import io
-from typing import TextIO
 import unittest
-from tests.wasm_util import run_wasm_with_io
+from typing import TextIO
+
 from part12_miscellany import Compiler
+from tests.wasm_util import run_wasm_with_io
 
 
 class TestCompileAndExecute(unittest.TestCase):

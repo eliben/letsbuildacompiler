@@ -1,5 +1,5 @@
-from typing import TextIO
 import sys
+from typing import TextIO
 
 
 class Compiler:
@@ -21,7 +21,7 @@ class Compiler:
             self.look = ""  # End of input
 
     def abort(self, msg: str):
-        raise Exception(f"Error: {msg}")
+        raise ValueError(f"Error: {msg}")
 
     def expected(self, s: str):
         self.abort(f"{s} expected")

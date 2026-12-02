@@ -1,8 +1,9 @@
 from __future__ import annotations
-from enum import Enum, auto
-from dataclasses import dataclass
-from typing import TextIO, NoReturn
+
 import sys
+from dataclasses import dataclass
+from enum import Enum, auto
+from typing import NoReturn, TextIO
 
 
 # In our scanner, all keywords map to TokenKind.NAME with value equal to
@@ -178,7 +179,7 @@ class Compiler:
         self.abort(f"Undefined identifier {name}")
 
     def abort(self, msg: str) -> NoReturn:
-        raise Exception(f"Error: {msg}")
+        raise ValueError(f"Error: {msg}")
 
     def expected(self, s: str) -> NoReturn:
         self.abort(f"{s} expected [has token '{self.token.value}']")
@@ -567,7 +568,7 @@ class Compiler:
 
     def type_matched_binop(
         self, type1: ValueType, type2: ValueType, op: str
-    ) -> ValueType | NoReturn:
+    ) -> ValueType:
         match (type1, type2):
             case (ValueType.TypeLong, ValueType.TypeLong):
                 self.emit_ln(f"i32.{op}")
